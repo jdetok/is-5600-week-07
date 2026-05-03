@@ -3,14 +3,16 @@ import { BASE_URL } from '../config';
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
+  const fetchOrders = async () => {
+    const response = await fetch(`${BASE_URL}/orders`)
+    const data = await response.json()
+    setOrders(data)
+  }
 
-  /**
-   * TODO
-   * 1. Create a `fetchOrders` function that retrieves all orders from the database
-   * 2. Using the `useEffect` hook, update the existing `orders` state object when `fetchOrders` is complete
-   **/ 
-
-
+  useEffect(() => {
+      fetchOrders()
+  }, [])
+  
   return (
     <div className="center mw7 ba mv4">
       <div className="bg-white pa3 mb3">
